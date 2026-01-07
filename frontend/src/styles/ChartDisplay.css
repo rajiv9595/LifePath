@@ -1,0 +1,668 @@
+.chart-section {
+  padding: 20px 0;
+  animation: fadeIn 0.6s ease-out;
+  position: relative;
+  width: 100%;
+}
+
+/* Viewing Other Person Banner */
+.viewing-other-person-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba(255, 215, 0, 0.2);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  border-radius: 12px;
+  color: white;
+}
+
+.banner-icon {
+  font-size: 1.5rem;
+}
+
+.banner-text {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ffd700;
+}
+
+.banner-close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.banner-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Position back button to align with LifePath header text */
+/* Header: padding-left: 20px, star: 40px, gap: 15px = LifePath starts at 75px from viewport */
+/* Use fixed positioning to align directly with viewport, matching header */
+.chart-section .action-buttons {
+  position: relative;
+}
+
+.chart-section .action-buttons .back-btn {
+  position: fixed;
+  left: 75px !important; /* Directly align with LifePath text (20px header + 40px star + 15px gap = 75px) */
+  top: 110px !important; /* Below header (90px padding-top + 20px spacing) */
+  margin: 0 !important;
+  z-index: 10;
+}
+
+/* Chart and Yogas Container */
+.chart-yogas-container {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  transition: all 0.5s ease-in-out;
+  position: relative; /* Allow absolute positioning of form */
+}
+
+.chart-yogas-container.yogas-open {
+  justify-content: flex-start;
+}
+
+.chart-left-section {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-width: 0;
+  transition: all 0.5s ease-in-out;
+  max-width: calc(100% - 480px); /* Leave space for form on right */
+  margin-right: 20px;
+}
+
+/* Chart Type Toggle Buttons */
+.chart-type-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.chart-type-btn {
+  /* Translucent background */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  
+  /* Glass border */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  color: rgba(255, 255, 255, 0.8);
+  padding: 10px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 60px;
+  
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Soft shadows */
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.chart-type-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: white;
+  
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.chart-type-btn.active {
+  background: rgba(102, 126, 234, 0.5);
+  backdrop-filter: blur(35px) saturate(200%);
+  -webkit-backdrop-filter: blur(35px) saturate(200%);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+  
+  box-shadow: 
+    0 4px 20px rgba(102, 126, 234, 0.5),
+    0 0 30px rgba(102, 126, 234, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.chart-type-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.chart-yogas-container.yogas-open .chart-left-section {
+  max-width: 55%;
+  flex-shrink: 0;
+}
+
+/* Other Person Form on Right Side */
+.other-person-form-right {
+  position: absolute;
+  left: calc(100% - 480px); /* Start from calculated position - moved slightly right */
+  right: 10px; /* Extend to near right edge of container */
+  top: 60px; /* Align with chart (after buttons ~40px + margin ~20px) */
+  align-self: flex-start;
+  z-index: 10;
+  width: auto; /* Width determined by left and right */
+  min-width: 450px; /* Minimum width */
+}
+
+/* When yogas are open and form is present, adjust layout */
+.chart-yogas-container.yogas-open:has(.other-person-form-right) .chart-left-section {
+  max-width: 55%;
+}
+
+.chart-yogas-container.yogas-open:has(.other-person-form-right) .other-person-form-right {
+  min-width: 350px;
+  max-width: calc(100vw - 40px);
+}
+
+/* Charts container - holds D1 and D9 side by side */
+.charts-container {
+  display: flex;
+  gap: 30px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  transition: all 0.5s ease-in-out;
+  flex-wrap: wrap;
+}
+
+.chart-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s ease-in-out;
+  flex-shrink: 0;
+}
+
+/* Reduce chart size when form is visible on right */
+.chart-yogas-container:has(.other-person-form-right) .chart-wrapper {
+  transform: scale(0.85);
+  transform-origin: top left;
+}
+
+.chart-yogas-container:has(.other-person-form-right) .charts-container {
+  max-width: 600px;
+}
+
+/* D1 and D9 chart styling handled by Chart component */
+
+.yogas-right-section {
+  flex: 1;
+  min-width: 400px;
+  max-width: 45%;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+  padding-right: 10px;
+}
+
+/* iOS-style Glass Back Button */
+.back-btn {
+  /* Translucent background */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  
+  /* Glass border */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  color: white;
+  padding: 14px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  margin-bottom: 0;
+  
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Soft shadows */
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Dynamic glow on hover */
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateX(-5px);
+  
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.back-btn:active {
+  transform: translateX(-3px) scale(0.98);
+}
+
+/* iOS-style Glass Info Panel */
+.info-panel {
+  /* Translucent background */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  
+  /* Glass border */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  
+  padding: 30px;
+  border-radius: 30px;
+  
+  /* Soft, diffused shadows */
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  
+  margin-top: 20px;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.info-panel:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    0 12px 40px 0 rgba(31, 38, 135, 0.3),
+    0 0 60px rgba(102, 126, 234, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.info-panel h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  
+  /* iOS-style text glow */
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(255, 255, 255, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+}
+
+.chart-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Glass-style Info Items */
+.chart-info p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05em;
+  padding: 14px 18px;
+  
+  /* Translucent background */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  
+  border-radius: 16px;
+  
+  /* Glass border with accent */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 3px solid rgba(102, 126, 234, 0.6);
+  
+  /* Soft shadows */
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chart-info p:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.15);
+  border-left-color: rgba(102, 126, 234, 0.8);
+  
+  /* Dynamic glow on hover */
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.15),
+    0 0 24px rgba(102, 126, 234, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.chart-info strong {
+  color: rgba(255, 255, 255, 1);
+  font-weight: 600;
+  margin-right: 10px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.chart-info span {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Action Buttons Container */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end; /* Push yogas button to right */
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  position: relative;
+  min-height: 48px; /* Ensure space for absolutely positioned back button */
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Yogas Button - Match Back Button dimensions */
+.yogas-btn {
+  /* Match back button styling but keep orange color */
+  background: rgba(255, 140, 0, 0.8);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  
+  /* Glass border */
+  border: 1px solid rgba(255, 140, 0, 0.4);
+  
+  color: white;
+  padding: 14px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Soft shadows */
+  box-shadow: 
+    0 4px 16px rgba(255, 140, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Dynamic glow on hover */
+.yogas-btn:hover {
+  background: rgba(255, 140, 0, 0.95);
+  border-color: rgba(255, 140, 0, 0.6);
+  transform: translateY(-2px);
+  
+  box-shadow: 
+    0 6px 24px rgba(255, 140, 0, 0.6),
+    0 0 40px rgba(255, 140, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.yogas-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Yogas Section */
+.yogas-right-section .yogas-section {
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(100px) saturate(200%);
+  -webkit-backdrop-filter: blur(100px) saturate(200%);
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+}
+
+.yoga-category {
+  margin-bottom: 30px;
+}
+
+.yoga-category:last-child {
+  margin-bottom: 0;
+}
+
+.yoga-category-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.yoga-icon {
+  font-size: 1.2em;
+}
+
+.yoga-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.yoga-card {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(60px) saturate(180%);
+  -webkit-backdrop-filter: blur(60px) saturate(180%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.yoga-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 40px 0 rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(255, 140, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 140, 0, 0.3);
+}
+
+.strong-yoga {
+  border-left: 4px solid #4ade80;
+}
+
+.active-yoga {
+  border-left: 4px solid #60a5fa;
+}
+
+.yoga-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.yoga-name {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: white;
+  text-transform: capitalize;
+}
+
+.yoga-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.strong-badge {
+  background: rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.5);
+}
+
+.active-badge {
+  background: rgba(96, 165, 250, 0.3);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.5);
+}
+
+.yoga-score {
+  font-size: 2.5em;
+  font-weight: 900;
+  color: rgba(255, 140, 0, 1);
+  margin: 15px 0;
+  text-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+}
+
+.yoga-description {
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.no-yogas {
+  text-align: center;
+  padding: 40px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1em;
+}
+
+@media (max-width: 1024px) {
+  .chart-yogas-container {
+    flex-direction: column;
+  }
+
+  .chart-yogas-container.yogas-open .chart-left-section {
+    max-width: 100%;
+  }
+
+  .yogas-right-section {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .chart-wrapper {
+    transform: none !important;
+  }
+  .charts-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-wrapper {
+    padding: 10px;
+  }
+
+  .info-panel {
+    padding: 20px;
+  }
+
+  .info-panel h2 {
+    font-size: 1.4em;
+  }
+
+  .chart-info p {
+    font-size: 0.95em;
+    padding: 10px 14px;
+  }
+
+  .yoga-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    width: calc(100% + 40px);
+  }
+
+  .yogas-btn,
+  .back-btn {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chart-yogas-container {
+    gap: 20px;
+  }
+
+  .other-person-form-right {
+    position: relative; /* Revert to relative positioning on mobile */
+    left: auto;
+    right: auto;
+    min-width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-top: 20px;
+    width: 100%;
+  }
+
+  .chart-yogas-container:has(.other-person-form-right) .chart-left-section {
+    max-width: 100%;
+  }
+
+  .chart-yogas-container:has(.other-person-form-right) .chart-wrapper {
+    transform: scale(1) !important;
+  }
+
+  .chart-yogas-container:has(.other-person-form-right) .charts-container {
+    max-width: 100%;
+  }
+}

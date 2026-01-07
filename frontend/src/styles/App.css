@@ -1,0 +1,44 @@
+.app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 90px; /* Space for fixed header */
+}
+
+/* Content wrapper with max-width */
+.app-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  transition: margin-right 0.3s ease-in-out;
+}
+
+/* Adjust content when sidebar is present */
+.app-content-wrapper.with-sidebar {
+  margin-left: 50px; /* Space for closed sidebar on left by default */
+  padding-left: 30px; /* Extra padding */
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* When sidebar is open, adjust margin */
+.app.sidebar-open .app-content-wrapper.with-sidebar {
+  margin-left: 300px;
+}
+
+@media (max-width: 1024px) {
+  .app-content-wrapper.with-sidebar {
+    margin-left: 50px; /* Space for closed sidebar */
+  }
+  
+  .app.sidebar-open .app-content-wrapper.with-sidebar {
+    margin-left: 280px; /* Smaller sidebar on tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .app-content-wrapper.with-sidebar {
+    margin-left: 0;
+    padding-left: 20px;
+  }
+}

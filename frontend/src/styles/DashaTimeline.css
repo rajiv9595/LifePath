@@ -1,0 +1,382 @@
+.dasha-timeline-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.dasha-loading {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+}
+
+.dasha-page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.dasha-page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dasha-user-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.info-label {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.info-value {
+  font-weight: 700;
+  color: #ffd700;
+}
+
+/* Summary Section */
+.dasha-summary {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.summary-value {
+  font-weight: 700;
+  color: #ffd700;
+}
+
+/* Timeline */
+.dasha-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Mahadasha */
+.mahadasha-item {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.mahadasha-item.current {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.mahadasha-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mahadasha-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mahadasha-lord {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.lord-icon {
+  font-size: 1.8rem;
+}
+
+.lord-name {
+  color: #ffd700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.current-badge,
+.partial-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-left: 0.5rem;
+}
+
+.current-badge {
+  background: rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+  border: 1px solid #ffd700;
+}
+
+.partial-badge {
+  background: rgba(255, 165, 0, 0.3);
+  color: #ffa500;
+  border: 1px solid #ffa500;
+}
+
+.mahadasha-dates {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.date-label {
+  font-weight: 600;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.date-value {
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.date-separator {
+  margin: 0 0.5rem;
+  opacity: 0.7;
+}
+
+.mahadasha-duration {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.duration-label {
+  font-weight: 600;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.duration-value {
+  font-weight: 700;
+  color: #ffd700;
+}
+
+.mahadasha-age-period {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.age-period-label {
+  font-weight: 600;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.age-period-value {
+  font-weight: 700;
+  color: #ffd700;
+}
+
+/* Antar Dashas */
+.antar-dashas {
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.antar-dasha-item {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.antar-dasha-item.current {
+  background: rgba(255, 215, 0, 0.15);
+  border-color: #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.antar-dasha-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.antar-dasha-lord {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lord-icon-small {
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.lord-name-small {
+  font-weight: 600;
+  color: #e0e0e0;
+  font-size: 1.1rem;
+}
+
+.antar-dasha-dates {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.date-value-small {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.date-separator-small {
+  margin: 0 0.25rem;
+  opacity: 0.6;
+  font-size: 0.8rem;
+}
+
+.antar-dasha-duration {
+  margin-left: auto;
+}
+
+.duration-value-small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffd700;
+}
+
+.current-badge-small {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  background: rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+  border: 1px solid #ffd700;
+}
+
+/* Pratyantar Dashas */
+.pratyantar-dashas {
+  margin-top: 0.75rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pratyantar-dasha-item {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.pratyantar-dasha-item.current {
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+.pratyantar-dasha-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.lord-icon-smallest {
+  opacity: 0.6;
+  font-size: 1rem;
+}
+
+.lord-name-smallest {
+  font-weight: 500;
+  opacity: 0.85;
+  min-width: 80px;
+}
+
+.date-value-smallest {
+  opacity: 0.75;
+  font-size: 0.75rem;
+}
+
+.duration-value-smallest {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ffd700;
+  opacity: 0.9;
+  margin-left: auto;
+}
+
+.current-badge-smallest {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  background: rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+  border: 1px solid #ffd700;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dasha-timeline-container {
+    padding: 1rem;
+  }
+
+  .dasha-page-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .mahadasha-item {
+    padding: 1rem;
+  }
+
+  .mahadasha-lord {
+    font-size: 1.2rem;
+  }
+
+  .antar-dasha-header,
+  .pratyantar-dasha-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .antar-dasha-duration {
+    margin-left: 0;
+  }
+}
+

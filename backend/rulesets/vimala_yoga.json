@@ -1,0 +1,36 @@
+{
+    "id": "vimala_yoga",
+    "name": "Vimala Yoga (Vipreet Raj Yoga)",
+    "description": "12th Lord placed in 6th, 8th, or 12th house. Gives independence, happiness, and frugal nature.",
+    "signals": [
+        {
+            "id": "l12_in_dusthana",
+            "predicate": "planet_in_house_group_from_asc",
+            "params": {
+                "planet": "lord(12)",
+                "group": "dusthana"
+            }
+        },
+        {
+            "id": "l12_exalted",
+            "predicate": "planet_exalted",
+            "params": {
+                "planet": "lord(12)"
+            }
+        },
+        {
+            "id": "l12_combust",
+            "predicate": "planet_combust",
+            "params": {
+                "planet": "lord(12)"
+            }
+        }
+    ],
+    "weights": {
+        "l12_in_dusthana": 1.0,
+        "l12_exalted": 0.5,
+        "l12_combust": -0.5
+    },
+    "active_if": "l12_in_dusthana",
+    "strong_if": "l12_in_dusthana and (l12_exalted or not l12_combust)"
+}

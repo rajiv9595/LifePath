@@ -1,0 +1,347 @@
+/* Yogas Page Container */
+.yogas-page-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: calc(100vh - 90px); /* Account for header */
+}
+
+/* Page Header */
+.yogas-page-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.yogas-page-header h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.yogas-subtitle {
+  font-size: 1.2em;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 20px 0;
+}
+
+.yogas-user-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  font-size: 0.95em;
+}
+
+.yogas-user-info .info-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.yogas-user-info .info-value {
+  color: white;
+  font-weight: 600;
+}
+
+/* Content Area */
+.yogas-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Category Section */
+.yoga-category-section {
+  margin-bottom: 30px;
+}
+
+.yoga-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.yoga-category-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.yoga-icon {
+  font-size: 1.3em;
+}
+
+.yoga-count {
+  background: rgba(102, 126, 234, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(102, 126, 234, 0.5);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* Yoga Grid */
+.yoga-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+/* Yoga Cards */
+.yoga-card {
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.yoga-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.yoga-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 40px 0 rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(255, 140, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.yoga-card:hover::before {
+  opacity: 1;
+}
+
+.strong-yoga {
+  border-left: 4px solid #4ade80;
+}
+
+.strong-yoga:hover {
+  box-shadow:
+    0 12px 40px 0 rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(74, 222, 128, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.active-yoga {
+  border-left: 4px solid #60a5fa;
+}
+
+.active-yoga:hover {
+  box-shadow:
+    0 12px 40px 0 rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(96, 165, 250, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Card Header */
+.yoga-card-header {
+  margin-bottom: 20px;
+}
+
+.yoga-name-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.yoga-name {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: white;
+  text-transform: capitalize;
+  flex: 1;
+  min-width: 150px;
+}
+
+.yoga-badge {
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.strong-badge {
+  background: rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.5);
+}
+
+.active-badge {
+  background: rgba(96, 165, 250, 0.3);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.5);
+}
+
+/* Score Section */
+.yoga-score-section {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.yoga-score-label {
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.yoga-score-value {
+  font-size: 2.8em;
+  font-weight: 900;
+  color: rgba(255, 140, 0, 1);
+  text-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+  line-height: 1;
+}
+
+/* Description */
+.yoga-description {
+  font-size: 1em;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* No Yogas Message */
+.no-yogas-message {
+  text-align: center;
+  padding: 60px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.no-yogas-icon {
+  font-size: 4em;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.no-yogas-message h2 {
+  color: white;
+  font-size: 1.8em;
+  margin: 0 0 15px 0;
+}
+
+.no-yogas-message p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1em;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.yogas-info-text {
+  margin-top: 20px;
+  font-size: 0.95em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Loading State */
+.yogas-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.2em;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .yoga-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .yogas-page-header h1 {
+    font-size: 2em;
+  }
+}
+
+@media (max-width: 768px) {
+  .yogas-page-container {
+    padding: 30px 15px;
+  }
+
+  .yogas-page-header h1 {
+    font-size: 1.8em;
+  }
+
+  .yogas-subtitle {
+    font-size: 1em;
+  }
+
+  .yoga-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .yoga-category-title {
+    font-size: 1.4em;
+  }
+
+  .yoga-name {
+    font-size: 1.1em;
+  }
+
+  .yoga-score-value {
+    font-size: 2.2em;
+  }
+
+  .yoga-card {
+    padding: 20px;
+  }
+
+  .yoga-category-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+

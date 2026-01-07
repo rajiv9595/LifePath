@@ -1,0 +1,36 @@
+{
+    "id": "sarala_yoga",
+    "name": "Sarala Yoga (Vipreet Raj Yoga)",
+    "description": "8th Lord placed in 6th, 8th, or 12th house. Confers long life, fearlessness, and wealth.",
+    "signals": [
+        {
+            "id": "l8_in_dusthana",
+            "predicate": "planet_in_house_group_from_asc",
+            "params": {
+                "planet": "lord(8)",
+                "group": "dusthana"
+            }
+        },
+        {
+            "id": "l8_exalted",
+            "predicate": "planet_exalted",
+            "params": {
+                "planet": "lord(8)"
+            }
+        },
+        {
+            "id": "l8_combust",
+            "predicate": "planet_combust",
+            "params": {
+                "planet": "lord(8)"
+            }
+        }
+    ],
+    "weights": {
+        "l8_in_dusthana": 1.0,
+        "l8_exalted": 0.5,
+        "l8_combust": -0.5
+    },
+    "active_if": "l8_in_dusthana",
+    "strong_if": "l8_in_dusthana and (l8_exalted or not l8_combust)"
+}

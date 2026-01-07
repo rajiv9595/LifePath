@@ -1,0 +1,455 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+    padding: 20px 0;
+}
+
+.header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Form Section Styles */
+.form-section {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.form-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-container h2 {
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+.birth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #555;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.submit-btn {
+    margin-top: 10px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Chart Section Styles */
+.chart-section {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.chart-container {
+    width: 600px;
+    height: 600px;
+    border: 3px solid #ff8c00;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2px;
+    background-color: #fff;
+    padding: 2px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* House cells */
+.house {
+    border: 2px solid #333;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 8px;
+    position: relative;
+    min-height: 0;
+    transition: all 0.3s ease;
+}
+
+/* Ascendant House Highlighting */
+.house.ascendant-house {
+    border: 3px solid #ffd700;
+    background: linear-gradient(135deg, #fff9e6 0%, #fffbe6 100%);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+    }
+}
+
+/* Ascendant Label */
+.asc-label {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+    color: #333;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+}
+
+/* Center cell - houses 2, 5, 8, 11 */
+.house.center-cell {
+    background-color: #f8f9fa;
+}
+
+/* House number */
+.house-number {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+/* Sign name */
+.sign-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* Planets container */
+.planets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+}
+
+/* Planet badges */
+.planet {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background-color: #4a90e2;
+    color: white;
+    font-weight: bold;
+}
+
+/* Center panel */
+.center-panel {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    border: 2px solid #333;
+    background-color: #fff8dc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.center-panel h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.center-panel .info-item {
+    font-size: 14px;
+    margin: 8px 0;
+    text-align: center;
+    color: #555;
+}
+
+.center-panel .info-label {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Empty cells that are part of the center area */
+.house.empty {
+    background-color: transparent;
+    border: none;
+}
+
+/* Specific house positioning - South Indian style */
+/* Starting from top-left (Pisces 12), going right then down */
+
+/* Row 1: Top */
+.house[data-house="12"] {
+    /* Top Left - Pisces */
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.house[data-house="1"] {
+    /* Top Middle Left - Aries */
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.house[data-house="2"] {
+    /* Top Middle Right - Taurus */
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.house[data-house="3"] {
+    /* Top Right - Gemini */
+    grid-column: 4;
+    grid-row: 1;
+}
+
+/* Right side: Column 4 */
+.house[data-house="4"] {
+    /* Right Middle Upper - Cancer */
+    grid-column: 4;
+    grid-row: 2;
+}
+
+.house[data-house="5"] {
+    /* Right Middle Lower - Leo */
+    grid-column: 4;
+    grid-row: 3;
+}
+
+/* Row 4: Bottom */
+.house[data-house="6"] {
+    /* Bottom Right - Virgo */
+    grid-column: 4;
+    grid-row: 4;
+}
+
+.house[data-house="7"] {
+    /* Bottom Middle Right - Libra */
+    grid-column: 3;
+    grid-row: 4;
+}
+
+.house[data-house="8"] {
+    /* Bottom Middle Left - Scorpio */
+    grid-column: 2;
+    grid-row: 4;
+}
+
+.house[data-house="9"] {
+    /* Bottom Left - Sagittarius */
+    grid-column: 1;
+    grid-row: 4;
+}
+
+/* Left side: Column 1 */
+.house[data-house="10"] {
+    /* Left Middle Lower - Capricorn */
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.house[data-house="11"] {
+    /* Left Middle Upper - Aquarius */
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.info-panel {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+}
+
+.info-panel h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.info-panel p {
+    margin: 10px 0;
+    color: #555;
+}
+
+.info-panel strong {
+    color: #333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2em;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        width: 90vw;
+        height: 90vw;
+        max-width: 500px;
+        max-height: 500px;
+    }
+    
+    .sign-name {
+        font-size: 12px;
+    }
+    
+    .house-number {
+        font-size: 12px;
+    }
+    
+    .planet {
+        font-size: 9px;
+        padding: 1px 4px;
+    }
+
+    .asc-label {
+        font-size: 8px;
+        padding: 1px 4px;
+    }
+}

@@ -1,0 +1,108 @@
+.mc-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mc-grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.mc-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.mc-submit {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.mc-result {
+  margin-top: 24px;
+  width: 100%;
+  color: #ffffff;
+}
+
+/* Basic details */
+.mc-basic { margin-bottom: 14px; }
+.mc-basic-header { font-weight: 800; margin-bottom: 10px; color: #ffffff; }
+.mc-basic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mc-basic-col { }
+.mc-basic-title { font-weight: 700; margin-bottom: 6px; }
+.mc-basic-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+.mc-basic-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.mc-basic-table tr:nth-child(odd) td { background: rgba(255,255,255,0.04); }
+
+.mc-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.mc-percent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.mc-percent-text { margin-top: 6px; font-weight: 700; }
+
+.mc-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px) saturate(120%);
+  color: #ffffff;
+}
+
+.mc-total-top { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+.mc-total-label { opacity: 0.95; color: #ffffff; }
+.mc-total-value { font-variant-numeric: tabular-nums; color: #ffffff; }
+.mc-progress { background: rgba(255,255,255,0.20); height: 8px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.2); }
+.mc-progress-bar { height: 100%; background: linear-gradient(90deg, #34d399, #a5b4fc); box-shadow: 0 0 8px rgba(255,255,255,0.6); }
+
+.mc-verdict .mc-verdict-label { opacity: 0.95; margin-bottom: 6px; font-weight: 600; color: #ffffff; }
+.mc-verdict .mc-verdict-value { font-size: 1.1rem; font-weight: 700; color: #ffffff; }
+.mc-verdict.mc-excellent { border-color: rgba(34,197,94,0.5); }
+.mc-verdict.mc-very\ good { border-color: rgba(96,165,250,0.5); }
+.mc-verdict.mc-acceptable { border-color: rgba(250,204,21,0.5); }
+.mc-verdict.mc-not\ compatible { border-color: rgba(248,113,113,0.5); }
+
+.mc-person-title { font-weight: 700; margin-bottom: 4px; color: #ffffff; }
+.mc-person-meta { opacity: 0.95; color: #ffffff; }
+
+.mc-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.mc-table th, .mc-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.mc-koota-table thead th { opacity: 0.95; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: #ffffff; }
+.mc-koota-name .mc-badge { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); padding: 6px 10px; border-radius: 999px; font-size: 0.9em; backdrop-filter: blur(10px); box-shadow: 0 2px 6px rgba(255,255,255,0.12); color: #ffffff; }
+.mc-score .mc-chip { padding: 4px 10px; border-radius: 999px; font-weight: 700; display: inline-block; }
+.mc-chip-good { background: rgba(34,197,94,0.2); color: #bbf7d0; border: 1px solid rgba(34,197,94,0.55); box-shadow: 0 0 10px rgba(34,197,94,0.25); }
+.mc-chip-ok { background: rgba(250,204,21,0.22); color: #fef08a; border: 1px solid rgba(250,204,21,0.55); box-shadow: 0 0 10px rgba(250,204,21,0.25); }
+.mc-chip-bad { background: rgba(248,113,113,0.22); color: #fecaca; border: 1px solid rgba(248,113,113,0.55); box-shadow: 0 0 10px rgba(248,113,113,0.25); }
+
+/* Row hover to enhance glass effect */
+.mc-koota-table tbody tr:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.mc-error {
+  margin-top: 12px;
+  color: #ff6b6b;
+}
+

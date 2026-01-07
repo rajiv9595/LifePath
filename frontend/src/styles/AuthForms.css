@@ -1,0 +1,294 @@
+/* Auth Modal Backdrop */
+.auth-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Ensure backdrop covers full viewport */
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Auth Modal Container */
+.auth-modal {
+  position: fixed;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(60px) saturate(180%);
+  -webkit-backdrop-filter: blur(60px) saturate(180%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 60px rgba(255, 140, 0, 0.1);
+  padding: 40px;
+  width: 90%;
+  max-width: 450px;
+  max-height: 85vh;
+  overflow-y: auto;
+  z-index: 1001;
+  /* Ensure proper centering - override any animations */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  /* Prevent any layout shifts */
+  box-sizing: border-box;
+}
+
+/* Signup modal is wider */
+.signup-modal {
+  max-width: 600px;
+  max-height: 90vh;
+}
+
+/* Modal Header */
+.auth-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.auth-modal-title {
+  font-size: 2em;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.auth-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.auth-close-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Auth Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.auth-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-label {
+  font-size: 0.95em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.3px;
+}
+
+/* Glass input fields */
+.auth-input {
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  color: white;
+  font-size: 1em;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: rgba(255, 140, 0, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 0 0 3px rgba(255, 140, 0, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Read-only input styling (for auto-filled fields) */
+.auth-input[readonly] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  opacity: 0.9;
+  cursor: not-allowed;
+  border-color: rgba(255, 140, 0, 0.3);
+}
+
+/* Searching indicator in auth forms */
+.searching-indicator {
+  color: rgba(255, 140, 0, 0.8);
+  font-size: 0.85em;
+  font-weight: normal;
+}
+
+/* Error message */
+.auth-error {
+  font-size: 0.85em;
+  color: #ff6b6b;
+  margin-top: -4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Forgot password link */
+.forgot-password-link {
+  color: rgba(255, 140, 0, 0.9);
+  font-size: 0.9em;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.forgot-password-link:hover {
+  color: rgba(255, 140, 0, 1);
+  text-decoration: underline;
+}
+
+/* Submit button */
+.auth-submit-btn {
+  padding: 14px 28px;
+  background: rgba(255, 140, 0, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: white;
+  border: 1px solid rgba(255, 140, 0, 0.4);
+  border-radius: 12px;
+  font-size: 1.05em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 10px;
+  box-shadow: 
+    0 4px 16px rgba(255, 140, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.auth-submit-btn:hover {
+  background: rgba(255, 140, 0, 0.95);
+  border-color: rgba(255, 140, 0, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 24px rgba(255, 140, 0, 0.6),
+    0 0 40px rgba(255, 140, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.auth-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Scrollbar styling for modal */
+.auth-modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.auth-modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.auth-modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.auth-modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .auth-modal {
+    padding: 30px 20px;
+    width: 95%;
+    max-width: none;
+    max-height: 90vh;
+    /* Ensure centering on mobile */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: fixed;
+  }
+
+  .signup-modal {
+    max-width: 95%;
+    max-height: 90vh;
+  }
+
+  .auth-modal-title {
+    font-size: 1.6em;
+  }
+
+  .auth-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-input {
+    padding: 12px 16px;
+    font-size: 0.95em;
+  }
+
+  .auth-submit-btn {
+    padding: 12px 24px;
+    font-size: 1em;
+  }
+}
+

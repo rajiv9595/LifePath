@@ -1,0 +1,36 @@
+{
+    "id": "harsha_yoga",
+    "name": "Harsha Yoga (Vipreet Raj Yoga)",
+    "description": "6th Lord placed in 6th, 8th, or 12th house. Gives ability to conquer enemies, health, and fame.",
+    "signals": [
+        {
+            "id": "l6_in_dusthana",
+            "predicate": "planet_in_house_group_from_asc",
+            "params": {
+                "planet": "lord(6)",
+                "group": "dusthana"
+            }
+        },
+        {
+            "id": "l6_exalted",
+            "predicate": "planet_exalted",
+            "params": {
+                "planet": "lord(6)"
+            }
+        },
+        {
+            "id": "l6_combust",
+            "predicate": "planet_combust",
+            "params": {
+                "planet": "lord(6)"
+            }
+        }
+    ],
+    "weights": {
+        "l6_in_dusthana": 1.0,
+        "l6_exalted": 0.5,
+        "l6_combust": -0.5
+    },
+    "active_if": "l6_in_dusthana",
+    "strong_if": "l6_in_dusthana and (l6_exalted or not l6_combust)"
+}

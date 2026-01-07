@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Indian Astrological Chart - Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>South Indian Style Astrological Chart - Demo</h1>
+        
+        <div class="chart-wrapper">
+            <div class="chart-container" id="chartContainer">
+                <!-- Houses will be dynamically created by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="info-panel">
+            <h2>Chart Information</h2>
+            <div id="chartInfo">
+                <p><strong>Name:</strong> <span id="name">John Doe</span></p>
+                <p><strong>DOB:</strong> <span id="dob">1990-01-15 12:00</span></p>
+                <p><strong>Longitude:</strong> <span id="longitude">77.5946</span></p>
+                <p><strong>Latitude:</strong> <span id="latitude">12.9716</span></p>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h3>Demo Controls</h3>
+                <button onclick="demoPlacePlanets()" style="padding: 10px 20px; margin: 5px; background: #4a90e2; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Place Sample Planets
+                </button>
+                <button onclick="demoClearPlanets()" style="padding: 10px 20px; margin: 5px; background: #e24a4a; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Clear Planets
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="chart.js"></script>
+    <script>
+        // Demo function to place sample planets
+        function demoPlacePlanets() {
+            // Sample planet positions (you'll get these from backend)
+            const samplePlanets = {
+                'Sun': 'Aries',
+                'Moon': 'Taurus',
+                'Mercury': 'Gemini',
+                'Venus': 'Cancer',
+                'Mars': 'Leo',
+                'Jupiter': 'Virgo',
+                'Saturn': 'Libra',
+                'Rahu': 'Scorpio',
+                'Ketu': 'Pisces'
+            };
+            
+            // Update chart info
+            window.chartAPI.updateChartInfo('John Doe', '1990-01-15 12:00', '77.5946', '12.9716');
+            
+            // Place each planet
+            Object.keys(samplePlanets).forEach(planetName => {
+                const signName = samplePlanets[planetName];
+                const houseNumber = window.chartAPI.findHouseBySign(signName);
+                if (houseNumber) {
+                    window.chartAPI.placePlanet(houseNumber, planetName);
+                } else {
+                    console.warn(`Could not find house for sign: ${signName}`);
+                }
+            });
+        }
+        
+        // Demo function to clear planets
+        function demoClearPlanets() {
+            window.chartAPI.clearPlanets();
+        }
+    </script>
+</body>
+</html>
+
+
