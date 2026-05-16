@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+// Trigger redeploy: 2026-05-16
 import { LanguageProvider } from './contexts/LanguageContext'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
