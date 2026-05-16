@@ -11,6 +11,8 @@ import Planets from './components/Planets'
 import DashaTimeline from './components/DashaTimeline'
 import OtherPersonForm from './components/OtherPersonForm'
 import MatchChecker from './components/MatchChecker'
+import AIAstrologer from './components/AIAstrologer'
+import DeveloperAPI from './components/DeveloperAPI'
 import './styles/App.css'
 
 function App() {
@@ -484,7 +486,7 @@ function App() {
           setCurrentView('yogas')
         }
       }
-    } else if (itemId === 'birth-form' || itemId === 'match-checker' || itemId === 'ai-astrologer') {
+    } else if (itemId === 'birth-form' || itemId === 'match-checker' || itemId === 'ai-astrologer' || itemId === 'api-builder') {
       // For other menu items, you can implement their views later
       setCurrentView(itemId)
       setShowChart(false)
@@ -546,6 +548,13 @@ function App() {
             <BirthForm onSubmit={handleFormSubmit} loading={loading} />
           ) : currentView === 'match-checker' && isAuthenticated ? (
             <MatchChecker />
+          ) : currentView === 'ai-astrologer' && isAuthenticated ? (
+            <AIAstrologer
+              chartData={viewingOtherPerson ? otherPersonChartData : (savedChartData || chartData)}
+              userData={viewingOtherPerson ? otherPersonUserData : userData}
+            />
+          ) : currentView === 'api-builder' && isAuthenticated ? (
+            <DeveloperAPI userData={userData} />
           ) : (
             <Dashboard userData={userData} />
           )}

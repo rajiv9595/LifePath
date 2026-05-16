@@ -74,12 +74,19 @@ function DashaTimeline({ chartData, userData }) {
     if (currentMahadashaRef.current) {
       // Use setTimeout to ensure the DOM is fully rendered after animations
       setTimeout(() => {
-        currentMahadashaRef.current?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start', // Align to top instead of center
-          inline: 'nearest'
-        })
-      }, 500) // Wait for initial animations to complete
+        const element = currentMahadashaRef.current
+        if (element) {
+          // Calculate position with offset for fixed header
+          const headerOffset = 120; // Height of header + padding
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+          });
+        }
+      }, 800) // Slightly longer delay to ensure full render
     }
   }, [chartData]) // Re-run if chartData changes
 
@@ -116,7 +123,7 @@ function DashaTimeline({ chartData, userData }) {
   }
 
   return (
-    <motion.div 
+    <motion.div
       className="dasha-timeline-container"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -134,7 +141,7 @@ function DashaTimeline({ chartData, userData }) {
 
       {/* Summary Information */}
       {vimshottari.nakshatra_of_moon && (
-        <motion.div 
+        <motion.div
           className="dasha-summary"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -143,7 +150,7 @@ function DashaTimeline({ chartData, userData }) {
           <div className="summary-item">
             <span className="summary-label">{t.nakshatraOfMoon}:</span>
             <span className="summary-value">
-              {translate(vimshottari.nakshatra_of_moon.nakshatra, language)} - {vimshottari.nakshatra_of_moon.pada} {language === 'te' ? 'పాదం' : 'Pada'} 
+              {translate(vimshottari.nakshatra_of_moon.nakshatra, language)} - {vimshottari.nakshatra_of_moon.pada} {language === 'te' ? 'పాదం' : 'Pada'}
               ({translate(vimshottari.nakshatra_of_moon.lord, language)})
             </span>
           </div>
